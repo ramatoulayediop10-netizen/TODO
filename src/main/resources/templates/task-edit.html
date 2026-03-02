@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier la tâche</title>
+</head>
+<body>
+
+<h2>✏️ Modifier la tâche</h2>
+
+<form th:action="@{/tasks/update/{id}(id=${task.id})}"
+      th:object="${task}"
+      method="post">
+
+    <label>Titre</label><br>
+    <input type="text" th:field="*{title}" required /><br><br>
+
+    <label>Description</label><br>
+    <input type="text" th:field="*{description}" required /><br><br>
+
+    <button type="submit">💾 Enregistrer</button>
+    <a href="/tasks">❌ Annuler</a>
+
+</form>
+
+</body>
+</html>

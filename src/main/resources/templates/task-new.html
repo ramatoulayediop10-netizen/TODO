@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une tâche</title>
+</head>
+<body>
+
+<h1>➕ Ajouter une tâche</h1>
+
+<form th:action="@{/tasks/save}" th:object="${task}" method="post">
+
+    <label>Titre :</label><br>
+    <input type="text" th:field="*{title}" required><br><br>
+
+    <label>Description :</label><br>
+    <textarea th:field="*{description}"></textarea><br><br>
+
+    <button type="submit">Enregistrer</button>
+</form>
+
+<br>
+<a href="/tasks">⬅ Retour à la liste</a>
+
+</body>
+</html>

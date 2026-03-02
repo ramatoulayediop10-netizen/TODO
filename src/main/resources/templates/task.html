@@ -1,0 +1,63 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des t&acirc;ches</title>
+    <style>
+        td:last-child a, td:last-child span {
+            margin-right: 6px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+        .status-en-cours {
+            color: #d97706;
+            font-weight: 600;
+        }
+        .status-termine {
+            color: #15803d;
+            font-weight: 600;
+        }
+        .disabled-action {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+<h1>&#128203; Liste des t&acirc;ches</h1>
+
+<a href="/tasks/new">+ Nouvelle t&acirc;che</a>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Titre</th>
+        <th>Description</th>
+        <th>Statut</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="task : ${tasks}">
+        <td th:text="${task.id}"></td>
+        <td th:text="${task.title}"></td>
+        <td th:text="${task.description}"></td>
+        <td>
+            <span th:if="${task.status.name() == 'EN_COURS'}" class="status-en-cours">EN_COURS</span>
+            <span th:if="${task.status.name() != 'EN_COURS'}" class="status-termine">TERMINE</span>
+        </td>
+        <td>
+            <a th:if="${task.status.name() == 'EN_COURS'}"
+               th:href="@{/tasks/edit/{id}(id=${task.id})}" title="Modifier">✏️</a>
+            <span th:if="${task.status.name() != 'EN_COURS'}"
+                  class="disabled-action" title="Tache terminee">✏️</span>
+            <a th:href="@{/tasks/delete/{id}(id=${task.id})}" title="Supprimer">🗑️</a>
+            <a th:if="${task.status.name() == 'EN_COURS'}"
+               th:href="@{/tasks/done/{id}(id=${task.id})}" title="Terminer">✅</a>
+            <span th:if="${task.status.name() != 'EN_COURS'}" title="Terminee">✔️</span>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
